@@ -1,5 +1,5 @@
 # Kokoodi Health Information Companion
-
+![Kokoodi Health Companion](./image.png)
 A public health-information web application for a Nigerian health-education charity. It serves
 plain-language guidance across 8 health domains in **English** and **Nigerian Pidgin**, sourced live
 from a Google Sheet that a non-technical team can edit directly, and includes an AI-powered "ask a
