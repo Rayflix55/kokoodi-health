@@ -1,0 +1,6 @@
+{
+  "name": "Kokoodi Health Information Companion",
+  "description": "Public health information companion for Nigerian health education with dual English/Nigerian Pidgin support, rigorous 3-tab Google Sheets ingest cleaning, and grounded AI assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
