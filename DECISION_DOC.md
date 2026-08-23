@@ -1,5 +1,5 @@
 # Kokoodi Health Companion — Decision Document
-![alt text](image.png)
+![Kokoodi Health Companion](./image.png)
 ## 1. Interpretation of the Brief
 
 The core ask, as I read it: build something a Nigerian health-education charity could actually hand
