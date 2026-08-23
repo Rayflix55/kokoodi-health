@@ -1,14 +1,18 @@
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=Syne:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700;800;900&display=swap');
-@import url('https://fonts.cdnfonts.com/css/nohemi');
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=Syne:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700;800;900&display=swap");
+@import url("https://fonts.cdnfonts.com/css/nohemi");
 @import "tailwindcss";
 
 @layer base {
   :root {
-    font-family: 'Syne', 'Bricolage Grotesque', 'Unbounded', 'Outfit', 'Plus Jakarta Sans', sans-serif;
+    font-family:
+      "Syne", "Bricolage Grotesque", "Unbounded", "Outfit", "Plus Jakarta Sans",
+      sans-serif;
   }
 
   body {
-    font-family: 'Syne', 'Bricolage Grotesque', 'Unbounded', 'Outfit', 'Plus Jakarta Sans', sans-serif;
+    font-family:
+      "Syne", "Bricolage Grotesque", "Unbounded", "Outfit", "Plus Jakarta Sans",
+      sans-serif;
     background-color: #f7e9e4;
     color: #1e1b1e;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
@@ -17,24 +21,38 @@
     letter-spacing: -0.02em;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Syne', 'Unbounded', 'Bricolage Grotesque', sans-serif;
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Syne", "Unbounded", "Bricolage Grotesque", sans-serif;
     letter-spacing: -0.035em;
     font-weight: 800;
   }
 
-  button, input, textarea, select {
-    font-family: 'Syne', 'Bricolage Grotesque', 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  button,
+  input,
+  textarea,
+  select {
+    font-family:
+      "Syne", "Bricolage Grotesque", "Outfit", "Plus Jakarta Sans", sans-serif;
   }
 }
 
 /* Liquid Glass System Classes (High-transparency refractive optics, specular liquid rim highlights, fluid gloss) */
 .liquid-glass-card {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.62) 50%, rgba(255, 255, 255, 0.76) 100%);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(255, 255, 255, 0.62) 50%,
+    rgba(255, 255, 255, 0.76) 100%
+  );
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.88);
-  box-shadow: 
+  box-shadow:
     inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.95),
     inset 0 -1px 1px 0 rgba(255, 255, 255, 0.3),
     0 12px 32px -6px rgba(240, 150, 150, 0.16),
@@ -43,11 +61,16 @@
 }
 
 .liquid-glass-interactive {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.60) 50%, rgba(255, 255, 255, 0.74) 100%);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(255, 255, 255, 0.6) 50%,
+    rgba(255, 255, 255, 0.74) 100%
+  );
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.90);
-  box-shadow: 
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
     inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.98),
     inset 0 -1px 1px 0 rgba(255, 255, 255, 0.35),
     0 12px 32px -6px rgba(240, 150, 150, 0.15),
@@ -57,9 +80,14 @@
 }
 
 .liquid-glass-interactive:hover {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.76) 50%, rgba(255, 255, 255, 0.88) 100%);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(255, 255, 255, 0.76) 50%,
+    rgba(255, 255, 255, 0.88) 100%
+  );
   border-color: rgba(244, 63, 94, 0.45);
-  box-shadow: 
+  box-shadow:
     inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 1),
     inset 0 -1px 1px 0 rgba(255, 255, 255, 0.45),
     0 22px 48px -8px rgba(244, 63, 94, 0.22),
@@ -68,11 +96,16 @@
 }
 
 .liquid-glass-rose {
-  background: linear-gradient(135deg, rgba(255, 228, 230, 0.88) 0%, rgba(255, 241, 242, 0.65) 50%, rgba(254, 205, 211, 0.80) 100%);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 228, 230, 0.88) 0%,
+    rgba(255, 241, 242, 0.65) 50%,
+    rgba(254, 205, 211, 0.8) 100%
+  );
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.92);
-  box-shadow: 
+  box-shadow:
     inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 0.98),
     inset 0 -1px 1px 0 rgba(255, 255, 255, 0.35),
     0 16px 38px -6px rgba(244, 63, 94, 0.18);
@@ -80,11 +113,16 @@
 }
 
 .liquid-glass-cyan {
-  background: linear-gradient(135deg, rgba(165, 243, 252, 0.85) 0%, rgba(207, 250, 254, 0.65) 50%, rgba(165, 243, 252, 0.80) 100%);
+  background: linear-gradient(
+    135deg,
+    rgba(165, 243, 252, 0.85) 0%,
+    rgba(207, 250, 254, 0.65) 50%,
+    rgba(165, 243, 252, 0.8) 100%
+  );
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.92);
-  box-shadow: 
+  box-shadow:
     inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 0.98),
     inset 0 -1px 1px 0 rgba(255, 255, 255, 0.35),
     0 18px 40px -8px rgba(6, 182, 212, 0.25);
@@ -92,11 +130,16 @@
 }
 
 .liquid-glass-dark {
-  background: linear-gradient(135deg, rgba(15, 23, 42, 0.86) 0%, rgba(30, 41, 59, 0.70) 50%, rgba(15, 23, 42, 0.84) 100%);
+  background: linear-gradient(
+    135deg,
+    rgba(15, 23, 42, 0.86) 0%,
+    rgba(30, 41, 59, 0.7) 50%,
+    rgba(15, 23, 42, 0.84) 100%
+  );
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: 
+  box-shadow:
     inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.3),
     inset 0 -1px 1px 0 rgba(0, 0, 0, 0.45),
     0 20px 45px -10px rgba(0, 0, 0, 0.4);
@@ -105,11 +148,16 @@
 
 /* Backward-compatible aliases mapped to Liquid Glass */
 .glass-card {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.62) 50%, rgba(255, 255, 255, 0.76) 100%);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(255, 255, 255, 0.62) 50%,
+    rgba(255, 255, 255, 0.76) 100%
+  );
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.88);
-  box-shadow: 
+  box-shadow:
     inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.95),
     inset 0 -1px 1px 0 rgba(255, 255, 255, 0.3),
     0 12px 32px -6px rgba(240, 150, 150, 0.16),
@@ -118,11 +166,16 @@
 }
 
 .glass-card-hover {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.60) 50%, rgba(255, 255, 255, 0.74) 100%);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(255, 255, 255, 0.6) 50%,
+    rgba(255, 255, 255, 0.74) 100%
+  );
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.90);
-  box-shadow: 
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
     inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.98),
     inset 0 -1px 1px 0 rgba(255, 255, 255, 0.35),
     0 12px 32px -6px rgba(240, 150, 150, 0.15),
@@ -132,9 +185,14 @@
 }
 
 .glass-card-hover:hover {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.76) 50%, rgba(255, 255, 255, 0.88) 100%);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(255, 255, 255, 0.76) 50%,
+    rgba(255, 255, 255, 0.88) 100%
+  );
   border-color: rgba(244, 63, 94, 0.45);
-  box-shadow: 
+  box-shadow:
     inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 1),
     inset 0 -1px 1px 0 rgba(255, 255, 255, 0.45),
     0 22px 48px -8px rgba(244, 63, 94, 0.22),
@@ -143,11 +201,16 @@
 }
 
 .glass-card-rose {
-  background: linear-gradient(135deg, rgba(255, 228, 230, 0.88) 0%, rgba(255, 241, 242, 0.65) 50%, rgba(254, 205, 211, 0.80) 100%);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 228, 230, 0.88) 0%,
+    rgba(255, 241, 242, 0.65) 50%,
+    rgba(254, 205, 211, 0.8) 100%
+  );
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.92);
-  box-shadow: 
+  box-shadow:
     inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 0.98),
     inset 0 -1px 1px 0 rgba(255, 255, 255, 0.35),
     0 16px 38px -6px rgba(244, 63, 94, 0.18);
@@ -155,11 +218,16 @@
 }
 
 .glass-card-cyan {
-  background: linear-gradient(135deg, rgba(165, 243, 252, 0.85) 0%, rgba(207, 250, 254, 0.65) 50%, rgba(165, 243, 252, 0.80) 100%);
+  background: linear-gradient(
+    135deg,
+    rgba(165, 243, 252, 0.85) 0%,
+    rgba(207, 250, 254, 0.65) 50%,
+    rgba(165, 243, 252, 0.8) 100%
+  );
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.92);
-  box-shadow: 
+  box-shadow:
     inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 0.98),
     inset 0 -1px 1px 0 rgba(255, 255, 255, 0.35),
     0 18px 40px -8px rgba(6, 182, 212, 0.25);
@@ -167,11 +235,16 @@
 }
 
 .glass-card-dark {
-  background: linear-gradient(135deg, rgba(15, 23, 42, 0.86) 0%, rgba(30, 41, 59, 0.70) 50%, rgba(15, 23, 42, 0.84) 100%);
+  background: linear-gradient(
+    135deg,
+    rgba(15, 23, 42, 0.86) 0%,
+    rgba(30, 41, 59, 0.7) 50%,
+    rgba(15, 23, 42, 0.84) 100%
+  );
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: 
+  box-shadow:
     inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.3),
     inset 0 -1px 1px 0 rgba(0, 0, 0, 0.45),
     0 20px 45px -10px rgba(0, 0, 0, 0.4);
@@ -216,31 +289,61 @@
 }
 
 .skeleton-shimmer {
-  background: linear-gradient(90deg, #f1f5f9 0%, #fdf2f4 40%, #f1f5f9 80%, #f1f5f9 100%);
+  background: linear-gradient(
+    90deg,
+    #f1f5f9 0%,
+    #fdf2f4 40%,
+    #f1f5f9 80%,
+    #f1f5f9 100%
+  );
   background-size: 250% 100%;
   animation: skeleton-shimmer 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 .skeleton-shimmer-rose {
-  background: linear-gradient(90deg, #ffe4e6 0%, #fff1f2 40%, #ffe4e6 80%, #ffe4e6 100%);
+  background: linear-gradient(
+    90deg,
+    #ffe4e6 0%,
+    #fff1f2 40%,
+    #ffe4e6 80%,
+    #ffe4e6 100%
+  );
   background-size: 250% 100%;
   animation: skeleton-shimmer 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 .skeleton-shimmer-card {
-  background: linear-gradient(90deg, #f8fafc 0%, #ffffff 40%, #f8fafc 80%, #f8fafc 100%);
+  background: linear-gradient(
+    90deg,
+    #f8fafc 0%,
+    #ffffff 40%,
+    #f8fafc 80%,
+    #f8fafc 100%
+  );
   background-size: 250% 100%;
   animation: skeleton-shimmer 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 @keyframes pulseGlow {
-  0%, 100% { opacity: 0.8; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.04); }
+  0%,
+  100% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
 }
 
 @keyframes floatGentle {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
 }
 
 .animate-pulse-glow {
@@ -256,34 +359,46 @@
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.95);
-  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.04), 0 2px 6px -1px rgba(0, 0, 0, 0.02);
+  box-shadow:
+    0 4px 20px -2px rgba(0, 0, 0, 0.04),
+    0 2px 6px -1px rgba(0, 0, 0, 0.02);
 }
 
 .glass-card-cyan {
-  background: linear-gradient(135deg, rgba(220, 248, 252, 0.94) 0%, rgba(200, 242, 248, 0.88) 100%);
+  background: linear-gradient(
+    135deg,
+    rgba(220, 248, 252, 0.94) 0%,
+    rgba(200, 242, 248, 0.88) 100%
+  );
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
   border: 1.5px solid rgba(255, 255, 255, 0.95);
-  box-shadow: 0 20px 40px -10px rgba(6, 182, 212, 0.18), 0 10px 20px -5px rgba(0, 0, 0, 0.04);
+  box-shadow:
+    0 20px 40px -10px rgba(6, 182, 212, 0.18),
+    0 10px 20px -5px rgba(0, 0, 0, 0.04);
 }
 
 /* Static Responsive Nurse Background Imagery tied to container with Scroll Depth & Opacity Transition */
 @keyframes nurse-soft-float {
   0% {
-    transform: translateY(var(--nurse-scroll-y, 0px)) scale(var(--nurse-scroll-scale, 1));
+    transform: translateY(var(--nurse-scroll-y, 0px))
+      scale(var(--nurse-scroll-scale, 1));
   }
   50% {
-    transform: translateY(calc(var(--nurse-scroll-y, 0px) - 4px)) scale(calc(var(--nurse-scroll-scale, 1) * 1.004));
+    transform: translateY(calc(var(--nurse-scroll-y, 0px) - 4px))
+      scale(calc(var(--nurse-scroll-scale, 1) * 1.004));
   }
   100% {
-    transform: translateY(var(--nurse-scroll-y, 0px)) scale(var(--nurse-scroll-scale, 1));
+    transform: translateY(var(--nurse-scroll-y, 0px))
+      scale(var(--nurse-scroll-scale, 1));
   }
 }
 
 @keyframes nurse-scroll-fade {
   0% {
     opacity: 1;
-    transform: translateY(var(--nurse-scroll-y, 0px)) scale(var(--nurse-scroll-scale, 1));
+    transform: translateY(var(--nurse-scroll-y, 0px))
+      scale(var(--nurse-scroll-scale, 1));
   }
   40% {
     opacity: 0.95;
@@ -293,7 +408,8 @@
   }
   100% {
     opacity: 0;
-    transform: translateY(calc(var(--nurse-scroll-y, 0px) + 24px)) scale(calc(var(--nurse-scroll-scale, 1) * 1.015));
+    transform: translateY(calc(var(--nurse-scroll-y, 0px) + 24px))
+      scale(calc(var(--nurse-scroll-scale, 1) * 1.015));
   }
 }
 
@@ -324,18 +440,34 @@
 }
 
 .bg-nurse-hero {
-  background-image: url('./assets/images/nurse_hero_seamless_1787428566464.jpg');
+  background-image: url("./assets/images/nurse_hero_seamless_1787428566464.jpg");
   background-repeat: no-repeat;
   background-color: transparent;
   background-blend-mode: multiply;
   mix-blend-mode: multiply;
   filter: contrast(1.05) brightness(1.05);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.4) 6%, rgba(0, 0, 0, 0.9) 14%, black 22%, black 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.4) 6%, rgba(0, 0, 0, 0.9) 14%, black 22%, black 100%);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.4) 6%,
+    rgba(0, 0, 0, 0.9) 14%,
+    black 22%,
+    black 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.4) 6%,
+    rgba(0, 0, 0, 0.9) 14%,
+    black 22%,
+    black 100%
+  );
   transform-origin: center bottom;
   opacity: var(--nurse-scroll-opacity, 1);
   animation: nurse-soft-float 12s ease-in-out infinite;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease-out;
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.2s ease-out;
   will-change: transform, opacity;
   /* Mobile: centered bottom with safe height scaling */
   background-position: center bottom -20px;
@@ -351,28 +483,6 @@ section:hover .bg-nurse-hero {
   filter: contrast(1.05) brightness(1.05);
   background-blend-mode: multiply;
   mix-blend-mode: multiply;
-}
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .bg-nurse-hero {
-      animation: nurse-scroll-fade linear both;
-      animation-timeline: view();
-      animation-range: cover 30% exit 100%;
-    }
-  }
-}
-
-@supports not (animation-timeline: view()) {
-  @supports (animation-timeline: scroll()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .bg-nurse-hero {
-        animation: nurse-scroll-fade linear both;
-        animation-timeline: scroll(root);
-        animation-range: 0px 580px;
-      }
-    }
-  }
 }
 
 @media (min-width: 640px) {
@@ -479,13 +589,15 @@ section:hover .bg-nurse-hero {
 }
 
 .anim-hero-bottom-left {
-  animation: heroFadeBottomLeft 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.18s forwards;
+  animation: heroFadeBottomLeft 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.18s
+    forwards;
   animation-fill-mode: both;
   will-change: transform, opacity;
 }
 
 .anim-hero-bottom-right {
-  animation: heroFadeBottomRight 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
+  animation: heroFadeBottomRight 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.25s
+    forwards;
   animation-fill-mode: both;
   will-change: transform, opacity;
 }
@@ -494,7 +606,9 @@ section:hover .bg-nurse-hero {
 .scroll-reveal-card {
   opacity: 0;
   transform: translate3d(0, 24px, 0);
-  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform, opacity;
 }
 
@@ -514,16 +628,23 @@ section:hover .bg-nurse-hero {
 }
 
 .skeleton-shimmer {
-  background: linear-gradient(90deg, rgba(241, 245, 249, 0.8) 25%, rgba(255, 255, 255, 0.95) 50%, rgba(241, 245, 249, 0.8) 75%);
+  background: linear-gradient(
+    90deg,
+    rgba(241, 245, 249, 0.8) 25%,
+    rgba(255, 255, 255, 0.95) 50%,
+    rgba(241, 245, 249, 0.8) 75%
+  );
   background-size: 200% 100%;
   animation: skeletonShimmer 1.6s infinite ease-in-out;
 }
 
 .skeleton-shimmer-rose {
-  background: linear-gradient(90deg, rgba(255, 228, 230, 0.7) 25%, rgba(255, 241, 242, 0.95) 50%, rgba(255, 228, 230, 0.7) 75%);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 228, 230, 0.7) 25%,
+    rgba(255, 241, 242, 0.95) 50%,
+    rgba(255, 228, 230, 0.7) 75%
+  );
   background-size: 200% 100%;
   animation: skeletonShimmer 1.6s infinite ease-in-out;
 }
-
-
-
