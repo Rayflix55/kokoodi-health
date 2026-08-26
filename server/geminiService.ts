@@ -1,8 +1,16 @@
-import { GoogleGenAI, Type } from '@google/genai';
-import { contentEngine } from './contentStore';
-import { AskRequest, AskResponse, AskCitation, SupportedLocale } from '../src/types';
+import { GoogleGenAI, Type } from "@google/genai";
+import { contentEngine } from "./contentStore";
+import {
+  AskRequest,
+  AskResponse,
+  AskCitation,
+  SupportedLocale,
+} from "../src/types";
 
 let genAIClient: GoogleGenAI | null = null;
+
+const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+const GEMINI_TIMEOUT_MS = 8_000;
 
 function getGenAI(): GoogleGenAI | null {
   const apiKey = process.env.GEMINI_API_KEY;
@@ -14,7 +22,7 @@ function getGenAI(): GoogleGenAI | null {
       apiKey,
       httpOptions: {
         headers: {
-          'User-Agent': 'aistudio-build',
+          "User-Agent": "aistudio-build",
         },
       },
     });
@@ -22,18 +30,23 @@ function getGenAI(): GoogleGenAI | null {
   return genAIClient;
 }
 
-export async function askHealthCompanion(payload: AskRequest): Promise<AskResponse> {
-  const question = (payload.question || '').trim();
-  const locale = (payload.locale || 'en') as SupportedLocale;
+export async function askHealthCompanion(
+  payload: AskRequest,
+): Promise<AskResponse> {
+  const question = (payload.question || "").trim();
+  const locale = (payload.locale || "en") as SupportedLocale;
 
   const defaultDisclaimer =
-    locale === 'pcm'
-      ? 'Dis health companion dey give information only from verified Kokoodi health articles. E no replace real doctor or midwife advice. For emergency, visit health centre immediately or call 112 / 6232.'
-      : 'This health companion provides verified educational information sourced solely from Kokoodi health articles. It does not provide personalized diagnosis, prescription, or clinical treatment. In an emergency, visit a healthcare facility immediately or dial 112 / 6232.';
+    locale === "pcm"
+      ? "Dis health companion dey give information only from verified Kokoodi health articles. E no replace real doctor or midwife advice. For emergency, visit health centre immediately or call 112 / 6232."
+      : "This health companion provides verified educational information sourced solely from Kokoodi health articles. It does not provide personalized diagnosis, prescription, or clinical treatment. In an emergency, visit a healthcare facility immediately or dial 112 / 6232.";
 
   if (!question) {
     return {
-      answer: locale === 'pcm' ? 'Abeg type question make I help you check the health guide.' : 'Please enter a health question to search the guide.',
+      answer:
+        locale === "pcm"
+          ? "Abeg type question make I help you check the health guide."
+          : "Please enter a health question to search the guide.",
       citations: [],
       locale,
       disclaimer: defaultDisclaimer,
@@ -43,22 +56,27 @@ export async function askHealthCompanion(payload: AskRequest): Promise<AskRespon
   // Retrieve all 16 cleaned canonical published articles
   const { articles } = contentEngine.getArticles(locale);
 
+  // These cases are deterministic and should not wait for a model response.
+  if (shouldUseLocalFastPath(question)) {
+    return localRuleBasedAnswer(question, locale, articles, defaultDisclaimer);
+  }
+
   // Build the strict knowledge base context
   const knowledgeBase = articles
     .map(
       (a) =>
-        `[ARTICLE ID: ${a.id}]\nTOPIC: ${a.topicDisplayName}\nTITLE: ${a.title}\nSUMMARY: ${a.summary}\nCONTENT: ${a.body}\n`
+        `[ARTICLE ID: ${a.id}]\nTOPIC: ${a.topicDisplayName}\nTITLE: ${a.title}\nSUMMARY: ${a.summary}\nCONTENT: ${a.body}\n`,
     )
-    .join('\n---\n\n');
+    .join("\n---\n\n");
 
   const ai = getGenAI();
 
   if (ai) {
     try {
       const languageInstruction =
-        locale === 'pcm'
-          ? 'Respond entirely in authentic, natural Nigerian Pidgin (Naija Pidgin), maintaining a warm, respectful, clear, and reassuring tone.'
-          : 'Respond in clear, accessible, reassuring plain English for a Nigerian public health audience.';
+        locale === "pcm"
+          ? "Respond entirely in authentic, natural Nigerian Pidgin (Naija Pidgin), maintaining a warm, respectful, clear, and reassuring tone."
+          : "Respond in clear, accessible, reassuring plain English for a Nigerian public health audience.";
 
       const systemInstruction = `You are "Kokoodi Health Companion", an AI health information assistant for a Nigerian public health charity.
 You have access ONLY to the published health articles provided in the context below.
@@ -86,44 +104,52 @@ REQUESTED LOCALE: "${locale}"
 
 Provide your answer according to the system instructions.`;
 
-      const response = await ai.models.generateContent({
-        model: 'gemini-3.7-flash',
-        contents: prompt,
-        config: {
-          systemInstruction,
-          temperature: 0.2, // Low temperature for high fidelity to source content
-          responseMimeType: 'application/json',
-          responseSchema: {
-            type: Type.OBJECT,
-            properties: {
-              answer: {
-                type: Type.STRING,
-                description: 'The direct answer formulated strictly from the provided articles.',
+      const response = await withTimeout(
+        ai.models.generateContent({
+          model: GEMINI_MODEL,
+          contents: prompt,
+          config: {
+            systemInstruction,
+            temperature: 0.2, // Low temperature for high fidelity to source content
+            responseMimeType: "application/json",
+            responseSchema: {
+              type: Type.OBJECT,
+              properties: {
+                answer: {
+                  type: Type.STRING,
+                  description:
+                    "The direct answer formulated strictly from the provided articles.",
+                },
+                citedArticleIds: {
+                  type: Type.ARRAY,
+                  items: { type: Type.STRING },
+                  description:
+                    'The IDs of the articles referenced in the answer (e.g. ["1", "4"]).',
+                },
+                isOffTopic: {
+                  type: Type.BOOLEAN,
+                  description:
+                    "True if the user question is completely unrelated to health.",
+                },
+                isMedicalRefusal: {
+                  type: Type.BOOLEAN,
+                  description:
+                    "True if refusing personal clinical diagnosis, dosage, or prescription.",
+                },
+                isNotCovered: {
+                  type: Type.BOOLEAN,
+                  description:
+                    "True if the question is health-related but not covered in the 16 articles.",
+                },
               },
-              citedArticleIds: {
-                type: Type.ARRAY,
-                items: { type: Type.STRING },
-                description: 'The IDs of the articles referenced in the answer (e.g. ["1", "4"]).',
-              },
-              isOffTopic: {
-                type: Type.BOOLEAN,
-                description: 'True if the user question is completely unrelated to health.',
-              },
-              isMedicalRefusal: {
-                type: Type.BOOLEAN,
-                description: 'True if refusing personal clinical diagnosis, dosage, or prescription.',
-              },
-              isNotCovered: {
-                type: Type.BOOLEAN,
-                description: 'True if the question is health-related but not covered in the 16 articles.',
-              },
+              required: ["answer", "citedArticleIds"],
             },
-            required: ['answer', 'citedArticleIds'],
           },
-        },
-      });
+        }),
+        GEMINI_TIMEOUT_MS,
+      );
 
-      const parsed = JSON.parse(response.text || '{}');
+      const parsed = JSON.parse(response.text || "{}");
       const citedIds: string[] = parsed.citedArticleIds || [];
       const citations: AskCitation[] = citedIds
         .map((id): AskCitation | null => {
@@ -139,7 +165,7 @@ Provide your answer according to the system instructions.`;
         .filter((c): c is AskCitation => c !== null);
 
       return {
-        answer: parsed.answer || 'No response generated.',
+        answer: parsed.answer || "No response generated.",
         citations,
         locale,
         isOffTopic: parsed.isOffTopic,
@@ -148,7 +174,7 @@ Provide your answer according to the system instructions.`;
         disclaimer: defaultDisclaimer,
       };
     } catch (err) {
-      console.error('Gemini API Error in askHealthCompanion:', err);
+      console.error("Gemini API Error in askHealthCompanion:", err);
       // Fallback to local indexer if AI encounters an issue
     }
   }
@@ -157,22 +183,75 @@ Provide your answer according to the system instructions.`;
   return localRuleBasedAnswer(question, locale, articles, defaultDisclaimer);
 }
 
+function shouldUseLocalFastPath(question: string): boolean {
+  const q = question.toLowerCase();
+  const nonHealthKeywords = [
+    "football",
+    "premier league",
+    "crypto",
+    "bitcoin",
+    "politics",
+    "election",
+    "movie",
+    "song",
+  ];
+  const safetyKeywords = [
+    "dosage",
+    "how many mg",
+    "how many tablet",
+    "prescribe",
+    "inject myself",
+  ];
+  return (
+    nonHealthKeywords.some((keyword) => q.includes(keyword)) ||
+    safetyKeywords.some((keyword) => q.includes(keyword))
+  );
+}
+
+async function withTimeout<T>(
+  promise: Promise<T>,
+  timeoutMs: number,
+): Promise<T> {
+  let timeout: ReturnType<typeof setTimeout> | undefined;
+  const timeoutPromise = new Promise<never>((_, reject) => {
+    timeout = setTimeout(
+      () => reject(new Error(`Gemini request timed out after ${timeoutMs}ms`)),
+      timeoutMs,
+    );
+  });
+
+  try {
+    return await Promise.race([promise, timeoutPromise]);
+  } finally {
+    if (timeout) clearTimeout(timeout);
+  }
+}
+
 function localRuleBasedAnswer(
   question: string,
   locale: SupportedLocale,
-  articles: ReturnType<typeof contentEngine.getArticles>['articles'],
-  disclaimer: string
+  articles: ReturnType<typeof contentEngine.getArticles>["articles"],
+  disclaimer: string,
 ): AskResponse {
   const q = question.toLowerCase();
 
   // Check off-topic
-  const nonHealthKeywords = ['football', 'premier league', 'crypto', 'bitcoin', 'politics', 'election', 'movie', 'song'];
+  const nonHealthKeywords = [
+    "football",
+    "premier league",
+    "crypto",
+    "bitcoin",
+    "politics",
+    "election",
+    "movie",
+    "song",
+  ];
   if (nonHealthKeywords.some((k) => q.includes(k))) {
     return {
       answer:
-        locale === 'pcm'
-          ? 'Kokoodi Health Companion dey strictly for health talk only. Abeg ask any question about malaria, mama & baby health, vaccine, clean water, or first aid.'
-          : 'Kokoodi Health Companion is dedicated exclusively to community public health information. Please ask questions regarding maternal health, malaria prevention, clean water, hygiene, immunisation, nutrition, or first aid.',
+        locale === "pcm"
+          ? "Kokoodi Health Companion dey strictly for health talk only. Abeg ask any question about malaria, mama & baby health, vaccine, clean water, or first aid."
+          : "Kokoodi Health Companion is dedicated exclusively to community public health information. Please ask questions regarding maternal health, malaria prevention, clean water, hygiene, immunisation, nutrition, or first aid.",
       citations: [],
       locale,
       isOffTopic: true,
@@ -181,12 +260,18 @@ function localRuleBasedAnswer(
   }
 
   // Check dosage/prescription refusal
-  if (q.includes('dosage') || q.includes('how many mg') || q.includes('how many tablet') || q.includes('prescribe') || q.includes('inject myself')) {
+  if (
+    q.includes("dosage") ||
+    q.includes("how many mg") ||
+    q.includes("how many tablet") ||
+    q.includes("prescribe") ||
+    q.includes("inject myself")
+  ) {
     return {
       answer:
-        locale === 'pcm'
-          ? '⚠️ **Abeg no self-medicate!** Kokoodi no dey give drug dosage or prescription. Go see trained doctor or nurse for your nearest Primary Health Centre make dem test you and write correct medicine dosage.'
-          : '⚠️ **Medical Safety Warning:** Kokoodi Health Companion does not provide individual drug dosages or clinical prescriptions. Please consult a qualified doctor, midwife, or visit a registered Primary Health Centre for accurate clinical examination and prescription.',
+        locale === "pcm"
+          ? "⚠️ **Abeg no self-medicate!** Kokoodi no dey give drug dosage or prescription. Go see trained doctor or nurse for your nearest Primary Health Centre make dem test you and write correct medicine dosage."
+          : "⚠️ **Medical Safety Warning:** Kokoodi Health Companion does not provide individual drug dosages or clinical prescriptions. Please consult a qualified doctor, midwife, or visit a registered Primary Health Centre for accurate clinical examination and prescription.",
       citations: [],
       locale,
       isMedicalRefusal: true,
@@ -196,7 +281,15 @@ function localRuleBasedAnswer(
 
   // Keyword match over canonical articles
   const matchedArticles = articles.filter((a) => {
-    const hay = (a.title + ' ' + a.summary + ' ' + a.body + ' ' + a.topicDisplayName).toLowerCase();
+    const hay = (
+      a.title +
+      " " +
+      a.summary +
+      " " +
+      a.body +
+      " " +
+      a.topicDisplayName
+    ).toLowerCase();
     const words = q.split(/\s+/).filter((w) => w.length > 3);
     return words.some((w) => hay.includes(w));
   });
@@ -204,9 +297,9 @@ function localRuleBasedAnswer(
   if (matchedArticles.length === 0) {
     return {
       answer:
-        locale === 'pcm'
-          ? 'Dis particular question no dey inside our 16 published Kokoodi health articles. Abeg visit the nearest Primary Health Centre or ask community health worker.'
-          : 'This health topic is not covered in Kokoodi’s 16 published community health articles. Please consult a health worker at your local Primary Health Centre for guidance.',
+        locale === "pcm"
+          ? "Dis particular question no dey inside our 16 published Kokoodi health articles. Abeg visit the nearest Primary Health Centre or ask community health worker."
+          : "This health topic is not covered in Kokoodi’s 16 published community health articles. Please consult a health worker at your local Primary Health Centre for guidance.",
       citations: [],
       locale,
       isNotCovered: true,
@@ -223,7 +316,7 @@ function localRuleBasedAnswer(
   }));
 
   const answer =
-    locale === 'pcm'
+    locale === "pcm"
       ? `Based on Kokoodi article on **${primary.title}**:\n\n${primary.summary}\n\nKey advice: ${primary.body.slice(0, 300)}...`
       : `According to our published guide on **${primary.title}**:\n\n${primary.summary}\n\n**Summary of Advice:** ${primary.body.slice(0, 300)}...`;
 
