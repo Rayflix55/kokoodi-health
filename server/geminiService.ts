@@ -9,7 +9,7 @@ import {
 
 let genAIClient: GoogleGenAI | null = null;
 
-const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-3.6-flash";
 const GEMINI_TIMEOUT_MS = 8_000;
 
 function getGenAI(): GoogleGenAI | null {
